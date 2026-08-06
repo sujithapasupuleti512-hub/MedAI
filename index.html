@@ -1,0 +1,137 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAI - AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head> 
+<body>
+<header>
+    <nav class="navbar">
+        <h2 class="logo">MediAI</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="login.html" class="btn">Login</a>
+    </nav>
+</header>
+<section class="hero">
+<div class="hero-content">
+<h1>Your AI Healthcare Assistant</h1>
+<p>
+Track your health, chat with AI, manage medicines,
+and stay healthy with MediAI.
+</p>
+<a href="signup.html" class="hero-btn">
+Get Started
+</a>
+</div>
+<div class="hero-image">
+<i class="fa-solid fa-heart-pulse"></i>
+</div>
+</section>
+<section class="features" id="features">
+    <h2>Our Features</h2>
+    <div class="feature-container">
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Health Chat</h3>
+            <p>Ask general health questions and receive AI-powered guidance.</p>
+        </div>
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-stethoscope"></i>
+            <h3>Symptom Checker</h3>
+            <p>Describe symptoms and get AI-generated health insights.</p>
+        </div>
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Health Dashboard</h3>
+            <p>Track BMI, sleep, water intake with interactive charts.</p>
+        </div>
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-pills"></i>
+            <h3>Medicine Reminder</h3>
+            <p>Never miss your medicines with smart reminders.</p>
+        </div>
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Appointment Booking</h3>
+            <p>Schedule and manage doctor appointments easily.</p>
+        </div>
+    </div>
+</section>
+<section class="about" id="about">
+    <div class="about-content">
+        <h2>About MediAI</h2>
+        <p>
+            MediAI is an AI-powered healthcare assistant designed to help users
+            track their health, manage medicines, monitor fitness, and receive
+            general health information through an intelligent AI chatbot.
+        </p>
+        <a href="#about" class="hero-btn">Learn More</a>
+    </div>
+</section>
+    <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="6" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+<section class="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-container">
+        <div class="testimonial-card">
+            <h3>Priya</h3>
+            <p>"MediAI helped me track my daily health and medicine schedule easily."</p>
+        </div>
+        <div class="testimonial-card">
+            <h3>Rahul</h3>
+            <p>"The AI chatbot gives useful general health information in seconds."</p>
+        </div>
+        <div class="testimonial-card">
+            <h3>Anjali</h3>
+            <p>"The dashboard is simple, clean and very easy to use."</p>
+        </div>
+    </div>
+</section>
+<footer>
+    <h2>MediAI</h2>
+    <p>Your Smart AI Healthcare Assistant</p>
+    <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+    </div>
+    <p class="copyright">
+        © 2026 MediAI. All Rights Reserved.
+    </p>
+</footer>
+<script src="js/auth.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".fade-in-section").forEach((el, i) => {
+            el.style.animationDelay = `${i * 0.1}s`;
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener("click", (e) => {
+                const target = document.querySelector(a.getAttribute("href"));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: "smooth" });
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

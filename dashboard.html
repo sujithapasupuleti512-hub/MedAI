@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediAI Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body data-auth="required">
+<nav class="navbar">
+    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
+    <ul class="nav-links">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="chat.html">AI Chat</a></li>
+        <li><a href="symptoms.html">Symptoms</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+    <a href="#" id="logoutBtn" class="btn">Logout</a>
+</nav>
+
+<header class="dashboard-header fade-in">
+    <h2>MediAI Dashboard</h2>
+    <div class="user">
+        <a href="profile.html" class="user-link">
+            👤 <span id="userDisplay">User</span>
+        </a>
+    </div>
+</header>
+
+<section class="health-summary fade-in-section">
+    <div class="summary-card">
+        <h3>❤️ BMI</h3>
+        <p id="bmiStatus">--</p>
+    </div>
+    <div class="summary-card">
+        <h3>💧 Water</h3>
+        <p id="waterStatus">0 / 8 Glasses</p>
+    </div>
+    <div class="summary-card">
+        <h3>😴 Sleep</h3>
+        <p id="sleepStatus">0 Hours</p>
+    </div>
+    <div class="summary-card">
+        <h3>💊 Medicines</h3>
+        <p id="medicineStatus">0 Added</p>
+    </div>
+    <div class="summary-card">
+        <h3>📅 Appointments</h3>
+        <p id="apptStatus">0 Upcoming</p>
+    </div>
+</section>
+
+<section class="quick-links fade-in-section">
+    <h2>Quick Access</h2>
+    <div class="feature-container">
+        <div class="dashboard-card link-card" onclick="window.location.href='chat.html'">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Health Chat</h3>
+            <p>Ask health questions powered by Gemini AI</p>
+        </div>
+        <div class="dashboard-card link-card" onclick="window.location.href='symptoms.html'">
+            <i class="fa-solid fa-stethoscope"></i>
+            <h3>Symptom Checker</h3>
+            <p>Get AI analysis of your symptoms</p>
+        </div>
+        <div class="dashboard-card link-card" onclick="window.location.href='medicines.html'">
+            <i class="fa-solid fa-pills"></i>
+            <h3>Medicine Reminder</h3>
+            <p>Manage daily medicine schedules</p>
+        </div>
+        <div class="dashboard-card link-card" onclick="window.location.href='appointments.html'">
+            <i class="fa-solid fa-calendar-check"></i>
+            <h3>Book Appointment</h3>
+            <p>Schedule doctor visits</p>
+        </div>
+    </div>
+</section>
+
+<section class="charts-section fade-in-section">
+    <h2>Health Trends (7 Days)</h2>
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>💧 Water Intake</h3>
+            <canvas id="waterChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>😴 Sleep Hours</h3>
+            <canvas id="sleepChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>❤️ BMI Trend</h3>
+            <canvas id="bmiChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard fade-in-section">
+    <div class="dashboard-card">
+        <h3>❤️ BMI Calculator</h3>
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm or feet)">
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <h3 id="result"></h3>
+    </div>
+    <div class="dashboard-card">
+        <h3>💧 Water Intake Tracker</h3>
+        <h1 id="waterCount">0 Glasses</h1>
+        <button onclick="addWater()">+ Add Glass</button>
+        <button onclick="resetWater()">Reset</button>
+        <p>Daily Goal: 8 Glasses</p>
+    </div>
+    <div class="dashboard-card">
+        <h3>😴 Sleep Tracker</h3>
+        <input type="number" id="sleepHours" placeholder="Hours Slept">
+        <button onclick="saveSleep()">Save</button>
+        <h3 id="sleepResult"></h3>
+    </div>
+    <div class="dashboard-card">
+        <h3>📄 Medical Reports</h3>
+        <input type="file" id="reportFile" accept=".pdf,.jpg,.jpeg,.png">
+        <button onclick="uploadReport()">Upload Report</button>
+        <ul id="reportList"></ul>
+    </div>
+</section>
+
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

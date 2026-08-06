@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | MediAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body data-auth="required">
+<nav class="navbar">
+    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
+    <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">AI Chat</a></li>
+        <li><a href="symptoms.html">Symptoms</a></li>
+        <li><a href="medicines.html">Medicines</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="profile.html" class="active">Profile</a></li>
+    </ul>
+    <a href="#" id="logoutBtn" class="btn">Logout</a>
+</nav>
+
+<div class="profile-container">
+    <div class="login-box profile-box fade-in">
+        <i class="fa-solid fa-circle-user profile-icon"></i>
+        <h3 id="profileName">Your Profile</h3>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email" readonly>
+        <input type="tel" id="phone" placeholder="Phone Number">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <button onclick="saveProfile()">Save Profile</button>
+        <p id="savedMsg"></p>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const name = localStorage.getItem("name") || "User";
+        document.getElementById("profileName").textContent = name;
+    });
+</script>
+</body>
+</html>
