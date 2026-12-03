@@ -1,33 +1,241 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up | MediAI</title>
+
+    <meta name="description" content="Create your MediAI account">
+
+    <title>Sign Up - MediAI</title>
+
     <link rel="stylesheet" href="css/style.css">
+
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="guest">
-<div class="login-container">
-    <div class="login-box">
-        <h2>Create Account 🩺</h2>
-        <p>Join MediAI Today</p>
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">MediAI</h2>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="visual-ai.html">Visual AI</a></li>
+        </ul>
+
+        <a href="login.html" class="btn">Login</a>
+
+    </nav>
+</header>
+
+
+<!-- SIGNUP SECTION -->
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <div class="auth-header">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            <h2>Create Account</h2>
+
+            <p>Join MediAI and explore smart healthcare features</p>
+
+        </div>
+
+
         <form id="signupForm">
-            <input type="text" id="signupName" placeholder="Full Name" required>
-            <input type="email" id="signupEmail" placeholder="Email Address" required>
-            <input type="tel" id="signupPhone" placeholder="Phone Number" required>
-            <input type="password" id="signupPassword" placeholder="Create Password" required>
-            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
-            <p id="signupError" class="form-error"></p>
-            <button type="submit">Create Account</button>
+
+            <!-- Full Name -->
+
+            <div class="form-group">
+
+                <label for="signupName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="80"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="signupEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="form-group">
+
+                <label for="signupPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="signupPhone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    maxlength="15"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="signupPassword">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                        aria-controls="signupPassword"
+                        onclick="togglePassword('signupPassword', this)"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                </div>
+
+                <small class="password-hint">
+                    Password must contain at least 8 characters.
+                </small>
+
+            </div>
+
+
+            <!-- Confirm Password -->
+
+            <div class="form-group">
+
+                <label for="signupConfirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="signupConfirmPassword"
+                        name="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                        aria-controls="signupConfirmPassword"
+                        onclick="togglePassword('signupConfirmPassword', this)"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Error Message -->
+
+            <p
+                id="signupError"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- Signup Button -->
+
+            <button type="submit" class="auth-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Create Account
+
+            </button>
+
         </form>
-        <p class="signup-link">
+
+
+        <p class="auth-switch">
+
             Already have an account?
+
             <a href="login.html">Login</a>
+
         </p>
+
     </div>
-</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>MediAI</h2>
+
+    <p>Your Smart AI Healthcare Assistant</p>
+
+    <p class="copyright">
+        © 2026 MediAI. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- SCRIPTS -->
+
 <script src="js/auth.js"></script>
+
 </body>
 </html>

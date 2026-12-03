@@ -1,30 +1,150 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | MediAI</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Login to your MediAI account">
+
+    <title>Login - MediAI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="guest">
-<div class="login-container">
-<div class="login-box">
-<h2>Welcome Back 👋</h2>
-<p>Login to your MediAI account</p>
-<form id="loginForm">
-<input type="email" id="loginEmail" placeholder="Email" required>
-<input type="password" id="loginPassword" placeholder="Password" required>
-<p id="loginError" class="form-error"></p>
-<button type="submit">Login</button>
-</form>
-<p class="signup-link">
-Don't have an account?
-<a href="signup.html">Sign Up</a>
-</p>
-</div>
-</div>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">MediAI</h2>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="visual-ai.html">Visual AI</a></li>
+        </ul>
+
+        <a href="signup.html" class="btn">Sign Up</a>
+    </nav>
+</header>
+
+
+<!-- LOGIN SECTION -->
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <div class="auth-header">
+            <i class="fa-solid fa-user-circle"></i>
+
+            <h2>Welcome Back!</h2>
+
+            <p>Login to continue using MediAI</p>
+        </div>
+
+
+        <form id="loginForm">
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="loginPassword">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        aria-label="Show password"
+                        aria-controls="loginPassword"
+                        onclick="togglePassword('loginPassword', this)"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Error Message -->
+
+            <p
+                id="loginError"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- Login Button -->
+
+            <button type="submit" class="auth-btn">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>MediAI</h2>
+    <p>Your Smart AI Healthcare Assistant</p>
+
+    <p class="copyright">
+        © 2026 MediAI. All Rights Reserved.
+    </p>
+</footer>
+
+
+<!-- SCRIPTS -->
+
 <script src="js/auth.js"></script>
+
 </body>
 </html>

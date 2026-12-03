@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="MediAI Visual AI Evaluation Platform for synthetic image generation and multimodal AI evaluation">
+
+    <title>MediAI - Visual AI Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fc;
+            color: #252542;
+        }
+
+        .visual-hero {
+            padding: 75px 8%;
+            text-align: center;
+            background: linear-gradient(135deg, #e8f0ff, #f5eaff);
+        }
+
+        .visual-hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .visual-hero p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .visual-container {
+            padding: 50px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .visual-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .visual-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .visual-card i {
+            font-size: 35px;
+            color: #6554c0;
+            margin-bottom: 15px;
+        }
+
+        .visual-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .visual-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .visual-button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #6554c0;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .visual-button:hover {
+            background: #4937a0;
+        }
+
+        .workflow {
+            background: #f0effa;
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .workflow-step {
+            padding: 22px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .workflow-step span {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: #6554c0;
+            color: white;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .tool-section {
+            max-width: 850px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .tool-section h2 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .tool-section > p {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tool-form {
+            margin-top: 25px;
+        }
+
+        .tool-form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        .tool-form input,
+        .tool-form select,
+        .tool-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .tool-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f2f0ff;
+            border-radius: 8px;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .generator-preview {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        #labelCanvas {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .notice {
+            background: #fff7e6;
+            border-left: 4px solid #e5a000;
+            padding: 15px;
+            margin-top: 25px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .reference-list {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0 0;
+        }
+
+        .reference-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .reference-list li .ref-text {
+            flex: 1;
+        }
+
+        .reference-list li button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .reference-list li button:hover {
+            background: #dc2626;
+        }
+
+        .reference-list .empty-msg {
+            color: #888;
+            justify-content: center;
+        }
+
+        .upload-preview {
+            max-width: 100%;
+            max-height: 300px;
+            display: none;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        .visual-footer {
+            padding: 25px;
+            background: #24213d;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .visual-hero h1 {
+                font-size: 28px;
+            }
+
+            .visual-container {
+                padding: 35px 5%;
+            }
+
+            .tool-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body data-auth="required">
+
+    <!-- NAVBAR -->
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">MediAI</h2>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#height-tool">Height Converter</a></li>
+                <li><a href="#generator">Image Generator</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="visual-hero">
+        <h1><i class="fas fa-eye"></i> Visual AI Evaluation Platform</h1>
+
+        <p>
+            Explore synthetic image generation, visual question answering,
+            ground truth validation and multimodal AI model evaluation
+            through one integrated platform.
+        </p>
+
+        <a href="#features" class="visual-button">Explore Visual AI</a>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="visual-container" id="features">
+
+        <h2 class="section-heading">Visual AI Features</h2>
+
+        <p class="section-description">
+            Explore the major components of our Visual AI evaluation system.
+        </p>
+
+        <div class="visual-grid">
+
+            <div class="visual-card">
+                <i class="fas fa-ruler-combined"></i>
+                <h3>Height Converter</h3>
+                <p>Convert height values between feet, inches and centimeters.</p>
+                <a href="#height-tool" class="visual-button">Open Tool</a>
+            </div>
+
+            <div class="visual-card">
+                <i class="fas fa-image"></i>
+                <h3>Image Generation</h3>
+                <p>Create synthetic fictional label images for AI evaluation.</p>
+                <a href="#generator" class="visual-button">Generate Image</a>
+            </div>
+
+            <div class="visual-card">
+                <i class="fas fa-comments"></i>
+                <h3>Visual Question Answering</h3>
+                <p>Explore questions and answers based on uploaded images.</p>
+                <a href="#visual-qa" class="visual-button">Explore</a>
+            </div>
+
+            <div class="visual-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Answer Verification</h3>
+                <p>Compare AI-generated answers with reference answers.</p>
+                <a href="#verification" class="visual-button">Verify Answers</a>
+            </div>
+
+            <div class="visual-card">
+                <i class="fas fa-database"></i>
+                <h3>Ground Truth Validation</h3>
+                <p>Maintain reference answers for evaluation datasets.</p>
+                <a href="#ground-truth" class="visual-button">Explore</a>
+            </div>
+
+            <div class="visual-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI Model Evaluation</h3>
+                <p>Evaluate multimodal AI outputs using reference data.</p>
+                <a href="#model-evaluation" class="visual-button">Evaluate</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+
+    <section class="workflow">
+
+        <h2>Visual AI Workflow</h2>
+
+        <p>Our evaluation pipeline follows these stages.</p>
+
+        <div class="workflow-steps">
+
+            <div class="workflow-step">
+                <span>1</span>
+                <h3>Synthetic Images</h3>
+                <p>Create fictional evaluation images.</p>
+            </div>
+
+            <div class="workflow-step">
+                <span>2</span>
+                <h3>Question Generation</h3>
+                <p>Prepare questions about image content.</p>
+            </div>
+
+            <div class="workflow-step">
+                <span>3</span>
+                <h3>Ground Truth</h3>
+                <p>Prepare validated reference answers.</p>
+            </div>
+
+            <div class="workflow-step">
+                <span>4</span>
+                <h3>AI Evaluation</h3>
+                <p>Compare AI responses with references.</p>
+            </div>
+
+            <div class="workflow-step">
+                <span>5</span>
+                <h3>Analysis</h3>
+                <p>Review evaluation results.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HEIGHT CONVERTER -->
+
+    <section class="visual-container" id="height-tool">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-ruler"></i> Height Converter</h2>
+
+            <p>Convert height measurements between feet, inches and centimeters.</p>
+
+            <div class="tool-form">
+
+                <label for="heightFeet">Feet</label>
+                <input type="number" id="heightFeet" min="0" placeholder="Enter feet">
+
+                <label for="heightInches">Inches</label>
+                <input type="number" id="heightInches" min="0" max="11.99"
+                    placeholder="Enter inches">
+
+                <button class="visual-button" onclick="convertToCm()">
+                    Convert to CM
+                </button>
+
+                <div class="result-box" id="heightResult"></div>
+
+                <hr style="margin:25px 0;">
+
+                <label for="heightCm">Centimeters</label>
+                <input type="number" id="heightCm" min="0" placeholder="Enter centimeters">
+
+                <button class="visual-button" onclick="convertToFeet()">
+                    Convert to Feet & Inches
+                </button>
+
+                <div class="result-box" id="feetResult"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SYNTHETIC IMAGE GENERATOR -->
+
+    <section class="visual-container" id="generator">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-wand-magic-sparkles"></i> Synthetic Image Generator</h2>
+
+            <p>
+                Generate fictional sample labels for testing visual AI systems.
+            </p>
+
+            <div class="tool-form">
+
+                <label for="sampleName">Sample Name</label>
+                <input type="text" id="sampleName" placeholder="Example: Sample Alpha">
+
+                <label for="sampleCode">Sample Code</label>
+                <input type="text" id="sampleCode" placeholder="Example: SA-001">
+
+                <label for="sampleCategory">Sample Category</label>
+                <select id="sampleCategory">
+                    <option value="Category A">Category A</option>
+                    <option value="Category B">Category B</option>
+                    <option value="Category C">Category C</option>
+                </select>
+
+                <button class="visual-button" onclick="generateSampleImage()">
+                    Generate Synthetic Image
+                </button>
+
+            </div>
+
+            <div class="generator-preview">
+
+                <canvas id="labelCanvas" width="600" height="350"></canvas>
+
+                <br>
+
+                <button class="visual-button" onclick="downloadSampleImage()">
+                    <i class="fas fa-download"></i> Download Image
+                </button>
+
+                <button class="visual-button" onclick="saveSample()">
+                    <i class="fas fa-floppy-disk"></i> Save Sample
+                </button>
+
+            </div>
+
+            <div class="notice">
+                <strong>Notice:</strong>
+                These are fictional synthetic samples created only for
+                visual AI testing. They are not real medicine labels
+                and must not be used for medical purposes.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VISUAL QUESTION ANSWERING -->
+
+    <section class="visual-container" id="visual-qa">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-image"></i> Visual Question Answering</h2>
+
+            <p>
+                Upload a synthetic evaluation image and enter a question
+                about its visible contents.
+            </p>
+
+            <div class="tool-form">
+
+                <label for="qaImage">Upload Image</label>
+                <input type="file" id="qaImage" accept="image/*"
+                    onchange="previewImage(this, 'qaPreview')">
+
+                <img id="qaPreview" class="upload-preview" alt="Image preview">
+
+                <label for="visualQuestion">Your Question</label>
+                <textarea id="visualQuestion"
+                    placeholder="Example: What sample code is visible in this image?"></textarea>
+
+                <button class="visual-button" onclick="submitVisualQuestion()">
+                    Submit Question
+                </button>
+
+                <div class="result-box" id="qaResult"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ANSWER VERIFICATION -->
+
+    <section class="visual-container" id="verification">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-check-double"></i> Answer Verification</h2>
+
+            <p>Compare an AI-generated answer with a reference answer.</p>
+
+            <div class="tool-form">
+
+                <label for="aiAnswer">AI Generated Answer</label>
+                <textarea id="aiAnswer"
+                    placeholder="Enter the AI-generated answer"></textarea>
+
+                <label for="referenceAnswer">Reference Answer</label>
+                <textarea id="referenceAnswer"
+                    placeholder="Enter the validated reference answer"></textarea>
+
+                <button class="visual-button" onclick="verifyAnswer()">
+                    Verify Answer
+                </button>
+
+                <div class="result-box" id="verificationResult"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GROUND TRUTH -->
+
+    <section class="visual-container" id="ground-truth">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-database"></i> Ground Truth Validation</h2>
+
+            <p>
+                Ground truth represents the validated reference information
+                used to evaluate AI-generated responses.
+            </p>
+
+            <div class="notice">
+                <strong>Evaluation principle:</strong>
+                Reference answers should be checked independently before
+                being used to evaluate an AI model.
+            </div>
+
+            <div class="tool-form">
+
+                <label for="gtQuestion">Reference Question</label>
+                <textarea id="gtQuestion"
+                    placeholder="Enter the reference question"></textarea>
+
+                <label for="gtAnswer">Reference Answer</label>
+                <textarea id="gtAnswer"
+                    placeholder="Enter the validated reference answer"></textarea>
+
+                <button class="visual-button" onclick="addGroundTruth()">
+                    Save Reference
+                </button>
+
+            </div>
+
+            <ul id="groundTruthList" class="reference-list"></ul>
+
+        </div>
+    </section>
+
+    <!-- MODEL EVALUATION -->
+
+    <section class="visual-container" id="model-evaluation">
+
+        <div class="tool-section">
+
+            <h2><i class="fas fa-brain"></i> AI Model Evaluation</h2>
+
+            <p>
+                Analyze model responses against validated reference answers
+                to understand visual question answering performance.
+            </p>
+
+            <div class="visual-grid">
+
+                <div class="visual-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Accuracy</h3>
+                    <p id="metricAccuracy">--</p>
+                </div>
+
+                <div class="visual-card">
+                    <i class="fas fa-scale-balanced"></i>
+                    <h3>Consistency</h3>
+                    <p id="metricConsistency">--</p>
+                </div>
+
+                <div class="visual-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Average Similarity</h3>
+                    <p id="metricSimilarity">--</p>
+                </div>
+
+            </div>
+
+            <div class="tool-form">
+
+                <label for="evalQuestion">Evaluation Question</label>
+                <textarea id="evalQuestion"
+                    placeholder="Enter the question being evaluated"></textarea>
+
+                <label for="evalAiAnswer">AI Answer</label>
+                <textarea id="evalAiAnswer"
+                    placeholder="Enter the AI-generated answer"></textarea>
+
+                <label for="evalReference">Reference Answer</label>
+                <textarea id="evalReference"
+                    placeholder="Enter the validated reference answer"></textarea>
+
+                <button class="visual-button" onclick="runEvaluation()">
+                    Run Evaluation
+                </button>
+
+                <div class="result-box" id="evaluationResult"></div>
+
+            </div>
+
+            <p style="text-align:center; margin-top:20px;">
+                Total stored evaluations:
+                <strong id="metricTotal">0</strong>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="visual-footer">
+        <p>© 2026 MediAI | Visual AI Evaluation Platform</p>
+        <p>Built for synthetic image-based AI evaluation.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+
+    <script>
+
+        // READ A FILE AS A DATA URL
+
+        function readFileAsDataUrl(file) {
+
+            return new Promise((resolve, reject) => {
+
+                const reader = new FileReader();
+
+                reader.onload = () => resolve(reader.result);
+
+                reader.onerror = () =>
+                    reject(new Error("Unable to read the image file."));
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+
+        // HEIGHT: FEET TO CM
+
+        function convertToCm() {
+
+            const feet = Number(document.getElementById("heightFeet").value);
+            const inches = Number(document.getElementById("heightInches").value);
+            const result = document.getElementById("heightResult");
+
+            if (
+                document.getElementById("heightFeet").value === "" &&
+                document.getElementById("heightInches").value === ""
+            ) {
+                alert("Please enter feet or inches.");
+                return;
+            }
+
+            if (
+                !Number.isFinite(feet) ||
+                !Number.isFinite(inches) ||
+                feet < 0 || inches < 0 || inches >= 12
+            ) {
+                alert("Please enter valid feet and inches.");
+                return;
+            }
+
+            const totalCm = (feet * 30.48) + (inches * 2.54);
+
+            result.style.display = "block";
+            result.innerHTML =
+                "<strong>Converted Height:</strong> " +
+                totalCm.toFixed(2) + " cm";
+        }
+
+
+        // HEIGHT: CM TO FEET
+
+        function convertToFeet() {
+
+            const cmInput = document.getElementById("heightCm").value;
+            const cm = Number(cmInput);
+            const result = document.getElementById("feetResult");
+
+            if (cmInput === "" || !Number.isFinite(cm) || cm < 0) {
+                alert("Please enter a valid centimeter value.");
+                return;
+            }
+
+            const totalInches = cm / 2.54;
+            const feet = Math.floor(totalInches / 12);
+            const inches = totalInches - (feet * 12);
+
+            result.style.display = "block";
+            result.innerHTML =
+                "<strong>Converted Height:</strong> " +
+                feet + " feet " + inches.toFixed(2) + " inches";
+        }
+
+
+        // SYNTHETIC IMAGE GENERATOR
+
+        function generateSampleImage() {
+
+            const name = document.getElementById("sampleName").value.trim();
+            const code = document.getElementById("sampleCode").value.trim();
+            const category = document.getElementById("sampleCategory").value;
+
+            if (!name || !code) {
+                alert("Please enter sample name and sample code.");
+                return;
+            }
+
+            const canvas = document.getElementById("labelCanvas");
+            const ctx = canvas.getContext("2d");
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, 600, 350);
+
+            ctx.strokeStyle = "#6554c0";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(8, 8, 584, 334);
+
+            ctx.fillStyle = "#6554c0";
+            ctx.fillRect(10, 10, 580, 65);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 27px Arial";
+            ctx.fillText("MEDIAI SYNTHETIC SAMPLE", 35, 52);
+
+            ctx.fillStyle = "#252542";
+            ctx.font = "bold 24px Arial";
+            ctx.fillText(name, 35, 125);
+
+            ctx.font = "19px Arial";
+            ctx.fillText("Sample Code: " + code, 35, 175);
+            ctx.fillText("Category: " + category, 35, 215);
+
+            ctx.fillStyle = "#d9534f";
+            ctx.font = "bold 23px Arial";
+            ctx.fillText("FICTIONAL SAMPLE - NOT REAL MEDICINE", 35, 285);
+
+            ctx.fillStyle = "#555555";
+            ctx.font = "15px Arial";
+            ctx.fillText("For Visual AI Testing Only", 35, 320);
+        }
+
+
+        // DOWNLOAD SYNTHETIC IMAGE
+
+        function downloadSampleImage() {
+
+            const canvas = document.getElementById("labelCanvas");
+
+            const link = document.createElement("a");
+            link.download = "mediai-synthetic-sample.png";
+            link.href = canvas.toDataURL("image/png");
+
+            link.click();
+        }
+
+
+        // IMAGE PREVIEW
+
+        function previewImage(input, previewId) {
+
+            const preview = document.getElementById(previewId);
+            const file = input.files[0];
+
+            if (!file) {
+                preview.style.display = "none";
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select an image file.");
+                input.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                preview.src = event.target.result;
+                preview.style.display = "block";
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+
+        // VISUAL QUESTION ANSWERING
+
+        async function submitVisualQuestion() {
+
+            const file = document.getElementById("qaImage").files[0];
+            const question = document.getElementById("visualQuestion").value.trim();
+            const result = document.getElementById("qaResult");
+
+            if (!file || !question) {
+                alert("Please upload an image and enter a question.");
+                return;
+            }
+
+            result.style.display = "block";
+            result.textContent = "Analyzing image, please wait...";
+
+            try {
+                const dataUrl = await readFileAsDataUrl(file);
+
+                const data = await apiRequest("POST", "/api/visual/vqa", {
+                    image: dataUrl,
+                    question
+                });
+
+                result.innerHTML =
+                    "<strong>AI Answer:</strong> " +
+                    escapeHtml(data.answer || "");
+
+            } catch (error) {
+                result.textContent = "Error: " + error.message;
+            }
+        }
+
+
+        // ANSWER VERIFICATION
+
+        async function verifyAnswer() {
+
+            const aiAnswer = document.getElementById("aiAnswer").value.trim();
+            const reference = document.getElementById("referenceAnswer").value.trim();
+            const result = document.getElementById("verificationResult");
+
+            if (!aiAnswer || !reference) {
+                alert("Please enter both answers.");
+                return;
+            }
+
+            result.style.display = "block";
+            result.textContent = "Verifying, please wait...";
+
+            try {
+                const data = await apiRequest("POST", "/api/visual/verify", {
+                    aiAnswer,
+                    referenceAnswer: reference
+                });
+
+                const percent = Math.round((data.similarity || 0) * 100);
+                const threshold = Math.round((data.threshold || 0) * 100);
+
+                result.innerHTML =
+                    "<strong>" +
+                    (data.isMatch ? "MATCH" : "NO MATCH") +
+                    "</strong><br>Similarity: " + percent +
+                    "% (threshold " + threshold + "%)";
+
+            } catch (error) {
+                result.textContent = "Error: " + error.message;
+            }
+        }
+
+
+        // SAVE SYNTHETIC SAMPLE
+
+        async function saveSample() {
+
+            const name = document.getElementById("sampleName").value.trim();
+            const code = document.getElementById("sampleCode").value.trim();
+            const category = document.getElementById("sampleCategory").value;
+
+            if (!name || !code) {
+                alert("Please enter sample name and sample code.");
+                return;
+            }
+
+            try {
+                await apiRequest("POST", "/api/visual/samples", {
+                    name,
+                    code,
+                    category
+                });
+
+                alert("Sample saved successfully.");
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+
+        // GROUND TRUTH
+
+        async function loadGroundTruth() {
+
+            const list = document.getElementById("groundTruthList");
+            if (!list) return;
+
+            try {
+                const data = await apiRequest("GET", "/api/visual/ground-truth");
+                const items = data.items || [];
+
+                if (items.length === 0) {
+                    list.innerHTML = "<li>No reference entries saved yet.</li>";
+                    return;
+                }
+
+                list.innerHTML = items.map(item =>
+                    "<li><strong>" + escapeHtml(item.question) + "</strong>: " +
+                    escapeHtml(item.reference_answer) +
+                    " <button class=\"visual-button\" " +
+                    "onclick=\"deleteGroundTruth(" + item.id + ")\">Delete</button></li>"
+                ).join("");
+
+            } catch (error) {
+                list.innerHTML =
+                    "<li>Error: " + escapeHtml(error.message) + "</li>";
+            }
+        }
+
+        async function addGroundTruth() {
+
+            const question = document.getElementById("gtQuestion").value.trim();
+            const referenceAnswer = document.getElementById("gtAnswer").value.trim();
+
+            if (!question || !referenceAnswer) {
+                alert("Please enter both the reference question and answer.");
+                return;
+            }
+
+            try {
+                await apiRequest("POST", "/api/visual/ground-truth", {
+                    question,
+                    referenceAnswer
+                });
+
+                document.getElementById("gtQuestion").value = "";
+                document.getElementById("gtAnswer").value = "";
+
+                await loadGroundTruth();
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+        async function deleteGroundTruth(id) {
+
+            try {
+                await apiRequest("DELETE", "/api/visual/ground-truth/" + id);
+                await loadGroundTruth();
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            }
+        }
+
+
+        // MODEL EVALUATION
+
+        async function runEvaluation() {
+
+            const question = document.getElementById("evalQuestion").value.trim();
+            const aiAnswer = document.getElementById("evalAiAnswer").value.trim();
+            const referenceAnswer = document.getElementById("evalReference").value.trim();
+            const result = document.getElementById("evaluationResult");
+
+            if (!question || !aiAnswer || !referenceAnswer) {
+                alert("Please fill in all three evaluation fields.");
+                return;
+            }
+
+            result.style.display = "block";
+            result.textContent = "Running evaluation...";
+
+            try {
+                const data = await apiRequest("POST", "/api/visual/evaluations", {
+                    question,
+                    aiAnswer,
+                    referenceAnswer
+                });
+
+                const percent = Math.round(
+                    (data.result.similarity || 0) * 100
+                );
+
+                result.innerHTML =
+                    "<strong>" +
+                    (data.result.isMatch ? "MATCH" : "NO MATCH") +
+                    "</strong><br>Similarity: " + percent + "%";
+
+                document.getElementById("evalQuestion").value = "";
+                document.getElementById("evalAiAnswer").value = "";
+                document.getElementById("evalReference").value = "";
+
+                await loadEvaluations();
+
+            } catch (error) {
+                result.textContent = "Error: " + error.message;
+            }
+        }
+
+        async function loadEvaluations() {
+
+            const total = document.getElementById("metricTotal");
+            if (!total) return;
+
+            try {
+                const data = await apiRequest("GET", "/api/visual/evaluations");
+                const metrics = data.metrics || {};
+
+                document.getElementById("metricAccuracy").textContent =
+                    Math.round((metrics.accuracy || 0) * 100) + "%";
+                document.getElementById("metricConsistency").textContent =
+                    Math.round((metrics.consistency || 0) * 100) + "%";
+                document.getElementById("metricSimilarity").textContent =
+                    Math.round((metrics.averageSimilarity || 0) * 100) + "%";
+
+                total.textContent = metrics.total || 0;
+
+            } catch (error) {
+                total.textContent = "Error";
+            }
+        }
+
+        // INITIAL CANVAS
+
+        function drawInitialCanvas() {
+
+            const canvas = document.getElementById("labelCanvas");
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#f0effa";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#6554c0";
+            ctx.font = "bold 25px Arial";
+            ctx.fillText("Your Synthetic Image Preview", 100, 170);
+
+            ctx.fillStyle = "#555";
+            ctx.font = "17px Arial";
+            ctx.fillText("Enter sample details and generate an image.", 75, 210);
+        }
+
+
+        // INITIALISE ONCE THE SESSION IS RESOLVED
+
+        function initVisualAI() {
+
+            drawInitialCanvas();
+            loadGroundTruth();
+            loadEvaluations();
+        }
+
+        if (window.__authReady) {
+
+            initVisualAI();
+
+        } else {
+
+            document.addEventListener("auth:ready", initVisualAI, { once: true });
+        }
+
+    </script>
+
+</body>
+</html>

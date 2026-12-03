@@ -1,15 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Profile | MediAI</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="required">
+
+<!-- Navbar -->
 <nav class="navbar">
-    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
+
+    <h2 class="logo">
+        <a href="dashboard.html" class="logo-link">MediAI</a>
+    </h2>
+
     <ul class="nav-links">
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="chat.html">AI Chat</a></li>
@@ -18,30 +31,100 @@
         <li><a href="appointments.html">Appointments</a></li>
         <li><a href="profile.html" class="active">Profile</a></li>
     </ul>
+
     <a href="#" id="logoutBtn" class="btn">Logout</a>
+
 </nav>
 
+<!-- Profile Section -->
 <div class="profile-container">
+
     <div class="login-box profile-box fade-in">
+
         <i class="fa-solid fa-circle-user profile-icon"></i>
+
+        <h2>My Profile</h2>
+
+        <p>Manage your personal information</p>
+
         <h3 id="profileName">Your Profile</h3>
-        <input type="text" id="name" placeholder="Full Name">
-        <input type="email" id="email" placeholder="Email" readonly>
-        <input type="tel" id="phone" placeholder="Phone Number">
-        <input type="number" id="height" placeholder="Height (cm)">
-        <input type="number" id="weight" placeholder="Weight (kg)">
-        <button onclick="saveProfile()">Save Profile</button>
-        <p id="savedMsg"></p>
+
+        <!-- Name -->
+        <label for="name">Full Name</label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            autocomplete="name"
+            maxlength="100"
+        >
+
+        <!-- Email -->
+        <label for="email">Email Address</label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            readonly
+        >
+
+        <!-- Phone -->
+        <label for="phone">Phone Number</label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+            autocomplete="tel"
+        >
+
+        <!-- Height -->
+        <label for="height">Height (cm)</label>
+
+        <input
+            type="number"
+            id="height"
+            placeholder="Height in cm"
+            min="1"
+            max="300"
+            step="0.1"
+        >
+
+        <!-- Weight -->
+        <label for="weight">Weight (kg)</label>
+
+        <input
+            type="number"
+            id="weight"
+            placeholder="Weight in kg"
+            min="1"
+            max="500"
+            step="0.1"
+        >
+
+        <!-- Save Button -->
+        <button type="button" onclick="saveProfile()">
+            <i class="fas fa-save"></i>
+            Save Profile
+        </button>
+
+        <!-- Success Message -->
+        <p id="savedMsg" class="success-msg"></p>
+
+        <p class="hint">
+            Your profile information helps organize your MediAI dashboard.
+        </p>
+
     </div>
+
 </div>
 
+<!-- JavaScript -->
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
 <script src="js/script.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const name = localStorage.getItem("name") || "User";
-        document.getElementById("profileName").textContent = name;
-    });
-</script>
+
 </body>
 </html>

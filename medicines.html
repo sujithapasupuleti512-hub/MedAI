@@ -1,15 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Medicine Reminder | MediAI</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="required">
+
+<!-- Navbar -->
 <nav class="navbar">
-    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
+
+    <h2 class="logo">
+        <a href="dashboard.html" class="logo-link">MediAI</a>
+    </h2>
+
     <ul class="nav-links">
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="chat.html">AI Chat</a></li>
@@ -18,32 +31,102 @@
         <li><a href="appointments.html">Appointments</a></li>
         <li><a href="profile.html">Profile</a></li>
     </ul>
+
     <a href="#" id="logoutBtn" class="btn">Logout</a>
+
 </nav>
 
+<!-- Page Header -->
 <section class="page-header fade-in">
-    <h2>💊 Medicine Reminder</h2>
-    <p>Never miss your daily medicines</p>
+
+    <h2>
+        <i class="fa-solid fa-pills"></i>
+        Medicine Reminder
+    </h2>
+
+    <p>Organize your medicine reminders easily</p>
+
 </section>
 
+<!-- Main Content -->
 <section class="page-content">
+
+    <!-- Add Medicine Form -->
     <div class="form-card fade-in-section">
-        <h3>Add Medicine Reminder</h3>
-        <input type="text" id="medicineName" placeholder="Medicine Name">
-        <input type="text" id="medicineDosage" placeholder="Dosage (e.g. 1 tablet)">
-        <input type="time" id="medicineTime">
-        <button onclick="addMedicine()">Add Reminder</button>
-        <p class="hint">Enable browser notifications to get reminders at scheduled times.</p>
+
+        <h3>
+            <i class="fa-solid fa-plus-circle"></i>
+            Add Medicine Reminder
+        </h3>
+
+        <form id="medicineForm">
+
+            <!-- Medicine Name -->
+            <label for="medicineName">Medicine Name</label>
+
+            <input
+                type="text"
+                id="medicineName"
+                placeholder="Enter medicine name"
+                maxlength="100"
+                required
+            >
+
+            <!-- Dosage -->
+            <label for="medicineDosage">Dosage</label>
+
+            <input
+                type="text"
+                id="medicineDosage"
+                placeholder="Enter prescribed dosage"
+                maxlength="100"
+                required
+            >
+
+            <!-- Time -->
+            <label for="medicineTime">Reminder Time</label>
+
+            <input
+                type="time"
+                id="medicineTime"
+                required
+            >
+
+            <button type="submit">
+                <i class="fa-solid fa-bell"></i>
+                Add Reminder
+            </button>
+
+        </form>
+
+        <p class="hint">
+            Add reminders according to the schedule provided by your healthcare professional.
+        </p>
+
+        <p class="hint">
+            Browser notifications may require permission and may not work when the browser is closed.
+        </p>
+
     </div>
 
+    <!-- Medicine List -->
     <div class="list-card fade-in-section">
-        <h3>Your Medicines</h3>
+
+        <h3>
+            <i class="fa-solid fa-list-check"></i>
+            Your Medicines
+        </h3>
+
         <ul id="medicineList"></ul>
+
     </div>
+
 </section>
 
+<!-- JavaScript -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/medicines.js"></script>
+
 </body>
 </html>

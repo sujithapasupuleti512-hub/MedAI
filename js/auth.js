@@ -1,146 +1,332 @@
-const AUTH_SESSION_KEY = "mediai_session";
-const USERS_KEY = "mediai_users";
+/* ==========================================
+   MEDIAI - AUTHENTICATION (BACKEND SESSIONS)
+   Signup / login / logout against the API.
+   Sessions are stored in an httpOnly cookie,
+   never in localStorage. Passwords are hashed
+   on the server with scrypt.
+========================================== */
 
-function getUsers() {
-    try {
-        return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-    } catch {
-        return [];
+/* Cache of the current user (memory only) */
+
+let currentUser = null;
+
+/* ==========================================
+   1. LOW-LEVEL REQUEST HELPER
+========================================== */
+
+async function authRequest(method, url, body) {
+    const options = {
+        method,
+        credentials: "same-origin",
+        headers: {}
+    };
+
+    if (body !== undefined) {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
     }
+
+    let response;
+
+    try {
+        response = await fetch(url, options);
+    } catch {
+        throw new Error(
+            "Unable to connect to the server. Please check your connection."
+        );
+    }
+
+    const text = await response.text();
+
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        data = {};
+    }
+
+    if (!response.ok) {
+        const error = new Error(
+            data.error || `Request failed (${response.status})`
+        );
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
 }
 
-function saveUsers(users) {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
+/* ==========================================
+   2. SESSION STATE
+========================================== */
 
-function getSession() {
-    return localStorage.getItem(AUTH_SESSION_KEY);
-}
-
-function setSession(email) {
-    localStorage.setItem(AUTH_SESSION_KEY, email);
-}
-
-function clearSession() {
-    localStorage.removeItem(AUTH_SESSION_KEY);
+function getCurrentUser() {
+    return currentUser;
 }
 
 function isLoggedIn() {
-    const email = getSession();
-    if (!email) return false;
-    return getUsers().some((user) => user.email === email);
+    return Boolean(currentUser);
 }
 
-function getCurrentUser() {
-    const email = getSession();
-    if (!email) return null;
-    return getUsers().find((user) => user.email === email) || null;
-}
-
-function requireAuth() {
-    if (!isLoggedIn()) {
-        window.location.href = "login.html";
-        return false;
+async function checkSession() {
+    try {
+        const data = await authRequest("GET", "/api/auth/me");
+        currentUser = data.user || null;
+    } catch {
+        currentUser = null;
     }
-    return true;
+    return currentUser;
 }
 
-function redirectIfLoggedIn() {
-    if (isLoggedIn()) {
-        window.location.href = "dashboard.html";
-        return true;
-    }
-    return false;
-}
+/* ==========================================
+   3. SIGNUP
+========================================== */
 
-function signup(name, email, phone, password, confirmPassword) {
-    name = name.trim();
-    email = email.trim().toLowerCase();
-    phone = phone.trim();
+function validateSignupInput(
+    name, email, phone, password, confirmPassword
+) {
+    name = String(name || "").trim();
+    email = String(email || "").trim().toLowerCase();
+    phone = String(phone || "").trim();
 
     if (!name || !email || !phone || !password || !confirmPassword) {
-        return { success: false, message: "Please fill in all fields." };
+        return { ok: false, message: "Please fill in all fields." };
     }
 
-    if (password.length < 6) {
-        return { success: false, message: "Password must be at least 6 characters." };
+    if (name.length < 2) {
+        return { ok: false, message: "Name must contain at least 2 characters." };
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return { ok: false, message: "Please enter a valid email address." };
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        return { ok: false, message: "Please enter a valid 10-digit phone number." };
+    }
+
+    if (password.length < 8) {
+        return { ok: false, message: "Password must be at least 8 characters." };
     }
 
     if (password !== confirmPassword) {
-        return { success: false, message: "Passwords do not match." };
+        return { ok: false, message: "Passwords do not match." };
     }
 
-    const users = getUsers();
-    if (users.some((user) => user.email === email)) {
-        return { success: false, message: "An account with this email already exists." };
-    }
-
-    users.push({ name, email, phone, password });
-    saveUsers(users);
-
-    localStorage.setItem("name", name);
-    localStorage.setItem("email", email);
-    localStorage.setItem("phone", phone);
-
-    return { success: true, message: "Account created successfully!" };
+    return { ok: true };
 }
 
-function login(email, password) {
-    email = email.trim().toLowerCase();
-    password = password.trim();
-
-    if (!email || !password) {
-        return { success: false, message: "Please enter email and password." };
-    }
-
-    const user = getUsers().find(
-        (u) => u.email === email && u.password === password
+async function signup(name, email, phone, password, confirmPassword) {
+    const validation = validateSignupInput(
+        name, email, phone, password, confirmPassword
     );
 
-    if (!user) {
-        return { success: false, message: "Invalid email or password." };
+    if (!validation.ok) {
+        return { success: false, message: validation.message };
     }
 
-    setSession(user.email);
-    localStorage.setItem("name", user.name);
-    localStorage.setItem("email", user.email);
-    localStorage.setItem("phone", user.phone);
+    try {
+        const data = await authRequest("POST", "/api/auth/signup", {
+            name: String(name).trim(),
+            email: String(email).trim().toLowerCase(),
+            phone: String(phone).trim(),
+            password,
+            confirmPassword
+        });
 
-    return { success: true, message: "Login successful!" };
+        currentUser = data.user || null;
+
+        return {
+            success: true,
+            message: data.message || "Account created successfully!"
+        };
+
+    } catch (error) {
+        return { success: false, message: error.message };
+    }
 }
 
-function logout() {
-    clearSession();
+/* ==========================================
+   4. LOGIN
+========================================== */
+
+async function login(email, password) {
+    email = String(email || "").trim().toLowerCase();
+
+    if (!email || !password) {
+        return {
+            success: false,
+            message: "Please enter email and password."
+        };
+    }
+
+    try {
+        const data = await authRequest("POST", "/api/auth/login", {
+            email,
+            password
+        });
+
+        currentUser = data.user || null;
+
+        return {
+            success: true,
+            message: data.message || "Login successful!"
+        };
+
+    } catch (error) {
+        return { success: false, message: error.message };
+    }
+}
+
+/* ==========================================
+   5. LOGOUT
+========================================== */
+
+async function logout() {
+    try {
+        await authRequest("POST", "/api/auth/logout");
+    } catch {
+        /* ignore network errors on logout */
+    }
+
+    currentUser = null;
     window.location.href = "login.html";
 }
 
+/* ==========================================
+   6. REDIRECT HELPERS
+========================================== */
+
+function redirectToLogin() {
+    window.location.href = "login.html";
+}
+
+function redirectToDashboard() {
+    window.location.href = "dashboard.html";
+}
+
+/* ==========================================
+   7. FORM ERROR HANDLING
+========================================== */
+
 function showFormError(elementId, message) {
-    const el = document.getElementById(elementId);
-    if (!el) return;
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
     if (message) {
-        el.textContent = message;
-        el.style.display = "block";
+        element.textContent = message;
+        element.style.display = "block";
     } else {
-        el.textContent = "";
-        el.style.display = "none";
+        element.textContent = "";
+        element.style.display = "none";
     }
 }
 
-function initAuth() {
+/* ==========================================
+   8. PASSWORD VISIBILITY TOGGLE
+========================================== */
+
+function togglePassword(inputId, button) {
+    const passwordInput = document.getElementById(inputId);
+    const icon = button.querySelector("i");
+
+    if (!passwordInput || !icon) return;
+
+    const isHidden = passwordInput.type === "password";
+
+    passwordInput.type = isHidden ? "text" : "password";
+
+    icon.classList.toggle("fa-eye", !isHidden);
+    icon.classList.toggle("fa-eye-slash", isHidden);
+
+    button.setAttribute(
+        "aria-label",
+        isHidden ? "Hide password" : "Show password"
+    );
+}
+
+/* ==========================================
+   9. BUTTON LOADING STATE
+========================================== */
+
+function setButtonLoading(button, loading, label) {
+    if (!button) return;
+
+    if (loading) {
+        button.dataset.originalText = button.innerHTML;
+        button.disabled = true;
+        button.textContent = label || "Please wait...";
+    } else {
+        button.disabled = false;
+        if (button.dataset.originalText) {
+            button.innerHTML = button.dataset.originalText;
+        }
+    }
+}
+
+/* ==========================================
+   10. INITIALISATION
+========================================== */
+
+async function initAuth() {
     const authMode = document.body.dataset.auth;
 
-    if (authMode === "required" && !requireAuth()) return;
-    if (authMode === "guest" && redirectIfLoggedIn()) return;
+    /* Protected pages: hide content until the session is verified */
+
+    if (authMode === "required") {
+        document.body.style.visibility = "hidden";
+    }
+
+    const user = await checkSession();
+
+    if (authMode === "required" && !user) {
+        redirectToLogin();
+        return;
+    }
+
+    if (authMode === "guest" && user) {
+        redirectToDashboard();
+        return;
+    }
+
+    if (authMode === "required") {
+        document.body.style.visibility = "";
+
+        const userDisplay = document.getElementById("userDisplay");
+        if (userDisplay) {
+            userDisplay.textContent = (user.name || "User").split(" ")[0];
+        }
+    }
+
+    /* Signal that the session state is resolved for shared scripts */
+
+    window.__authReady = true;
+    document.dispatchEvent(new Event("auth:ready"));
+
+    /* LOGIN FORM */
 
     const loginForm = document.getElementById("loginForm");
+
     if (loginForm) {
-        loginForm.addEventListener("submit", function (e) {
-            e.preventDefault();
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
             showFormError("loginError", "");
-            const result = login(
-                document.getElementById("loginEmail").value,
-                document.getElementById("loginPassword").value
+
+            const submitButton = loginForm.querySelector(
+                'button[type="submit"]'
             );
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            setButtonLoading(submitButton, true, "Logging in...");
+
+            const result = await login(email, password);
+
+            setButtonLoading(submitButton, false);
+
             if (result.success) {
                 window.location.href = "dashboard.html";
             } else {
@@ -149,40 +335,51 @@ function initAuth() {
         });
     }
 
+    /* SIGNUP FORM */
+
     const signupForm = document.getElementById("signupForm");
+
     if (signupForm) {
-        signupForm.addEventListener("submit", function (e) {
-            e.preventDefault();
+        signupForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
             showFormError("signupError", "");
-            const result = signup(
-                document.getElementById("signupName").value,
-                document.getElementById("signupEmail").value,
-                document.getElementById("signupPhone").value,
-                document.getElementById("signupPassword").value,
-                document.getElementById("signupConfirmPassword").value
+
+            const submitButton = signupForm.querySelector(
+                'button[type="submit"]'
             );
+
+            const name = document.getElementById("signupName").value;
+            const email = document.getElementById("signupEmail").value;
+            const phone = document.getElementById("signupPhone").value;
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword =
+                document.getElementById("signupConfirmPassword").value;
+
+            setButtonLoading(submitButton, true, "Creating account...");
+
+            const result = await signup(
+                name, email, phone, password, confirmPassword
+            );
+
+            setButtonLoading(submitButton, false);
+
             if (result.success) {
-                alert(result.message);
-                window.location.href = "login.html";
+                window.location.href = "dashboard.html";
             } else {
                 showFormError("signupError", result.message);
             }
         });
     }
 
+    /* LOGOUT BUTTON */
+
     const logoutBtn = document.getElementById("logoutBtn");
+
     if (logoutBtn) {
-        logoutBtn.addEventListener("click", function (e) {
-            e.preventDefault();
+        logoutBtn.addEventListener("click", (event) => {
+            event.preventDefault();
             logout();
         });
-    }
-
-    const userDisplay = document.getElementById("userDisplay");
-    if (userDisplay) {
-        const user = getCurrentUser();
-        const name = user?.name || localStorage.getItem("name") || "User";
-        userDisplay.textContent = name.split(" ")[0];
     }
 }
 

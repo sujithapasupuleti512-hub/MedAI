@@ -1,137 +1,470 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MediAI - AI Healthcare Assistant and Visual AI Evaluation Platform">
+    <meta name="theme-color" content="#ffffff">
+
     <title>MediAI - AI Healthcare Assistant</title>
+
     <link rel="stylesheet" href="css/style.css">
+
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-</head> 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        /* Hero Section Button Spacing */
+        .hero-buttons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .hero-buttons .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            margin: 0;
+            white-space: nowrap;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
 <body>
+
+<!-- ================= NAVBAR ================= -->
+
 <header>
     <nav class="navbar">
+
         <h2 class="logo">MediAI</h2>
+
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="#features">Features</a></li>
+            <li><a href="visual-ai.html">Visual AI</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+
         <a href="login.html" class="btn">Login</a>
+
     </nav>
 </header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
 <section class="hero">
-<div class="hero-content">
-<h1>Your AI Healthcare Assistant</h1>
-<p>
-Track your health, chat with AI, manage medicines,
-and stay healthy with MediAI.
-</p>
-<a href="signup.html" class="hero-btn">
-Get Started
-</a>
-</div>
-<div class="hero-image">
-<i class="fa-solid fa-heart-pulse"></i>
-</div>
+
+    <div class="hero-content">
+
+        <h1>Your AI Healthcare Assistant</h1>
+
+        <p>
+            Your intelligent healthcare companion.
+            Explore AI-powered health assistance and test
+            multimodal AI models through visual understanding.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="signup.html" class="hero-btn">
+                Get Started
+            </a>
+
+            <a href="visual-ai.html" class="hero-btn">
+                Explore Visual AI
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <i class="fa-solid fa-heart-pulse"></i>
+    </div>
+
 </section>
+
+
+<!-- ================= FEATURES SECTION ================= -->
+
 <section class="features" id="features">
+
     <h2>Our Features</h2>
+
     <div class="feature-container">
+
         <div class="card fade-in-section">
             <i class="fa-solid fa-robot"></i>
             <h3>AI Health Chat</h3>
-            <p>Ask general health questions and receive AI-powered guidance.</p>
+            <p>
+                Ask general health questions and receive
+                AI-powered informational guidance.
+            </p>
         </div>
+
         <div class="card fade-in-section">
             <i class="fa-solid fa-stethoscope"></i>
             <h3>Symptom Checker</h3>
-            <p>Describe symptoms and get AI-generated health insights.</p>
+            <p>
+                Describe symptoms and explore
+                AI-generated general health information.
+            </p>
         </div>
+
         <div class="card fade-in-section">
             <i class="fa-solid fa-heart-pulse"></i>
             <h3>Health Dashboard</h3>
-            <p>Track BMI, sleep, water intake with interactive charts.</p>
+            <p>
+                Track BMI, sleep, and water intake
+                with interactive charts.
+            </p>
         </div>
+
         <div class="card fade-in-section">
             <i class="fa-solid fa-pills"></i>
             <h3>Medicine Reminder</h3>
-            <p>Never miss your medicines with smart reminders.</p>
+            <p>
+                Organize medicine schedules
+                and manage reminders.
+            </p>
         </div>
+
         <div class="card fade-in-section">
             <i class="fa-solid fa-calendar-check"></i>
             <h3>Appointment Booking</h3>
-            <p>Schedule and manage doctor appointments easily.</p>
+            <p>
+                Schedule and manage
+                doctor appointments easily.
+            </p>
         </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-eye"></i>
+            <h3>Visual AI Analysis</h3>
+            <p>
+                Explore synthetic fictional medicine-label images,
+                answer visual questions, and evaluate
+                multimodal AI model performance.
+            </p>
+            <a href="visual-ai.html" class="hero-btn">
+                Explore Visual AI
+            </a>
+        </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-images"></i>
+            <h3>Synthetic Image Generation</h3>
+            <p>
+                Generate fictional medicine-label images
+                for visual understanding experiments.
+            </p>
+        </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Ground Truth Validation</h3>
+            <p>
+                Compare AI-generated answers with
+                independently verified reference answers.
+            </p>
+        </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-chart-column"></i>
+            <h3>AI Model Evaluation</h3>
+            <p>
+                Evaluate multimodal AI responses
+                and analyze accuracy and errors.
+            </p>
+        </div>
+
     </div>
+
 </section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+
 <section class="about" id="about">
+
     <div class="about-content">
+
         <h2>About MediAI</h2>
+
         <p>
-            MediAI is an AI-powered healthcare assistant designed to help users
-            track their health, manage medicines, monitor fitness, and receive
-            general health information through an intelligent AI chatbot.
+            MediAI is an AI-powered healthcare assistant
+            designed to help users access general health
+            information, organize health activities,
+            and explore intelligent AI-powered features.
         </p>
-        <a href="#about" class="hero-btn">Learn More</a>
+
+        <p>
+            Our Visual AI module introduces a visual
+            understanding and evaluation platform.
+            It uses synthetic fictional medicine-label
+            images to generate questions, validate
+            reference answers, and evaluate multimodal
+            AI model performance.
+        </p>
+
+        <a href="visual-ai.html" class="hero-btn">
+            Discover Visual AI
+        </a>
+
     </div>
+
 </section>
-    <section class="contact" id="contact">
+
+
+<!-- ================= VISUAL AI SECTION ================= -->
+
+<section class="features" id="visual-ai">
+
+    <h2>Explore Our Visual AI Platform</h2>
+
+    <div class="feature-container">
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Image Generation</h3>
+            <p>
+                Create synthetic and fictional
+                medicine-label images for AI experiments.
+            </p>
+        </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-comments"></i>
+            <h3>Visual Question Answering</h3>
+            <p>
+                Ask questions about generated images
+                and evaluate visual understanding.
+            </p>
+        </div>
+
+        <div class="card fade-in-section">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Answer Verification</h3>
+            <p>
+                Validate model responses against
+                independently verified reference data.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+
+        <a href="visual-ai.html" class="hero-btn">
+            Open Visual AI Platform
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="contact" id="contact">
+
     <h2>Contact Us</h2>
-    <form>
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea rows="6" placeholder="Your Message"></textarea>
-        <button type="submit">Send Message</button>
+
+    <form id="contactForm">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+        >
+
+        <textarea
+            name="message"
+            rows="6"
+            placeholder="Your Message"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
     </form>
+
 </section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+
 <section class="testimonials">
+
     <h2>What Our Users Say</h2>
+
     <div class="testimonial-container">
+
         <div class="testimonial-card">
             <h3>Priya</h3>
-            <p>"MediAI helped me track my daily health and medicine schedule easily."</p>
+            <p>
+                "MediAI helped me track my daily health
+                and medicine schedule easily."
+            </p>
         </div>
+
         <div class="testimonial-card">
             <h3>Rahul</h3>
-            <p>"The AI chatbot gives useful general health information in seconds."</p>
+            <p>
+                "The AI chatbot gives useful general
+                health information in seconds."
+            </p>
         </div>
+
         <div class="testimonial-card">
             <h3>Anjali</h3>
-            <p>"The dashboard is simple, clean and very easy to use."</p>
+            <p>
+                "The dashboard is simple, clean
+                and very easy to use."
+            </p>
         </div>
+
     </div>
+
 </section>
+
+
+<!-- ================= FOOTER ================= -->
+
 <footer>
+
     <h2>MediAI</h2>
+
     <p>Your Smart AI Healthcare Assistant</p>
+
     <div class="social-icons">
-        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="#"><i class="fa-brands fa-github"></i></a>
+
+        <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+
+        <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a href="#" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+        </a>
+
     </div>
+
     <p class="copyright">
         © 2026 MediAI. All Rights Reserved.
     </p>
+
 </footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
 <script src="js/auth.js"></script>
+
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        document.querySelectorAll(".fade-in-section").forEach((el, i) => {
-            el.style.animationDelay = `${i * 0.1}s`;
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Fade-in animation delay
+
+    document
+        .querySelectorAll(".fade-in-section")
+        .forEach((element, index) => {
+
+            element.style.animationDelay =
+                `${index * 0.1}s`;
+
         });
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener("click", (e) => {
-                const target = document.querySelector(a.getAttribute("href"));
+
+
+    // Smooth scrolling
+
+    document
+        .querySelectorAll('a[href^="#"]')
+        .forEach(link => {
+
+            link.addEventListener("click", event => {
+
+                const target = document.querySelector(
+                    link.getAttribute("href")
+                );
+
                 if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: "smooth" });
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth"
+                    });
+
                 }
+
             });
+
         });
-    });
+
+
+    // Contact form placeholder handling
+
+    const contactForm =
+        document.getElementById("contactForm");
+
+    if (contactForm) {
+
+        contactForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you for contacting MediAI! " +
+                "Contact form backend integration is not configured yet."
+            );
+
+            contactForm.reset();
+
+        });
+
+    }
+
+});
+
 </script>
+
 </body>
 </html>

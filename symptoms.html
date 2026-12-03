@@ -1,15 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Symptom Checker | MediAI</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="required">
+
+<!-- Navbar -->
 <nav class="navbar">
-    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
+
+    <h2 class="logo">
+        <a href="dashboard.html" class="logo-link">MediAI</a>
+    </h2>
+
     <ul class="nav-links" id="navLinks">
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="chat.html">AI Chat</a></li>
@@ -18,45 +30,137 @@
         <li><a href="appointments.html">Appointments</a></li>
         <li><a href="profile.html">Profile</a></li>
     </ul>
+
     <a href="#" id="logoutBtn" class="btn">Logout</a>
+
 </nav>
 
+<!-- Page Header -->
 <section class="page-header fade-in">
-    <h2>🩺 AI Symptom Checker</h2>
-    <p>Describe your symptoms for AI-powered general health guidance</p>
+
+    <h2>
+        <i class="fas fa-heartbeat"></i>
+        AI Symptom Checker
+    </h2>
+
+    <p>
+        Describe your symptoms for AI-powered general health guidance
+    </p>
+
 </section>
 
+<!-- Main Content -->
 <section class="page-content">
+
     <div class="form-card fade-in-section">
+
+        <h2 style="color:#2563EB; margin-bottom:15px;">
+            Symptom Information
+        </h2>
+
+        <p style="color:#666; margin-bottom:20px;">
+            Enter your information below to receive general health guidance.
+        </p>
+
         <form id="symptomForm">
-            <label>Describe your symptoms</label>
-            <textarea id="symptomList" rows="4" placeholder="e.g. headache, fever, sore throat..." required></textarea>
 
-            <label>How long have you had these symptoms?</label>
-            <input type="text" id="symptomDuration" placeholder="e.g. 2 days, 1 week" required>
+            <!-- Symptoms -->
+            <label for="symptomList">
+                Describe your symptoms
+            </label>
 
-            <label>Severity (1 = mild, 10 = severe)</label>
-            <input type="range" id="symptomSeverity" min="1" max="10" value="5">
-            <span id="severityValue">5</span>
+            <textarea
+                id="symptomList"
+                rows="4"
+                placeholder="e.g. headache, fever, sore throat..."
+                required
+                maxlength="1000"
+            ></textarea>
 
-            <label>Your Age</label>
-            <input type="number" id="symptomAge" placeholder="Age in years" min="1" max="120" required>
+            <!-- Duration -->
+            <label for="symptomDuration">
+                How long have you had these symptoms?
+            </label>
 
+            <input
+                type="text"
+                id="symptomDuration"
+                placeholder="e.g. 2 days, 1 week"
+                required
+                maxlength="100"
+            >
+
+            <!-- Severity -->
+            <label for="symptomSeverity">
+                Severity (1 = mild, 10 = severe)
+            </label>
+
+            <input
+                type="range"
+                id="symptomSeverity"
+                min="1"
+                max="10"
+                value="5"
+            >
+
+            <p style="margin-top:8px;">
+                Selected severity:
+                <strong id="severityValue">5</strong>/10
+            </p>
+
+            <!-- Age -->
+            <label for="symptomAge">
+                Your Age
+            </label>
+
+            <input
+                type="number"
+                id="symptomAge"
+                placeholder="Age in years"
+                min="1"
+                max="120"
+                required
+            >
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <strong>Important:</strong>
+                This tool provides general information only.
+                It does not diagnose medical conditions or replace
+                advice from a qualified healthcare professional.
+            </div>
+
+            <!-- Error -->
             <p id="symptomError" class="form-error"></p>
-            <button type="submit" id="analyzeBtn">Analyze Symptoms</button>
+
+            <!-- Submit -->
+            <button type="submit" id="analyzeBtn">
+                <i class="fas fa-search"></i>
+                Analyze Symptoms
+            </button>
+
         </form>
+
     </div>
 
+    <!-- AI Result -->
     <div id="symptomResult" class="result-area"></div>
+
 </section>
 
+<!-- JavaScript -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/symptoms.js"></script>
+
 <script>
-    document.getElementById("symptomSeverity").addEventListener("input", (e) => {
-        document.getElementById("severityValue").textContent = e.target.value;
+    const severityInput = document.getElementById("symptomSeverity");
+    const severityValue = document.getElementById("severityValue");
+
+    severityInput.addEventListener("input", function () {
+        severityValue.textContent = this.value;
     });
 </script>
+
 </body>
 </html>

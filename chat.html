@@ -1,43 +1,121 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>AI Health Chat | MediAI</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/chat.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body data-auth="required">
-<nav class="navbar">
-    <h2 class="logo"><a href="dashboard.html" class="logo-link">MediAI</a></h2>
-    <ul class="nav-links">
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="chat.html" class="active">AI Chat</a></li>
-        <li><a href="symptoms.html">Symptoms</a></li>
-        <li><a href="medicines.html">Medicines</a></li>
-        <li><a href="appointments.html">Appointments</a></li>
-        <li><a href="profile.html">Profile</a></li>
-    </ul>
-    <a href="#" id="logoutBtn" class="btn">Logout</a>
-</nav>
 
-<div class="chat-container fade-in">
-    <div class="chat-header">
-        <h2>🤖 MediAI Health Assistant</h2>
-        <button id="clearChatBtn" class="chat-clear" title="Clear chat">🗑️ Clear</button>
-    </div>
-    <div class="chat-box" id="chatBox"></div>
-    <div class="chat-input">
-        <input type="text" id="userInput" placeholder="Type your health question...">
-        <button id="sendBtn" onclick="sendMessage()">
-            <i class="fa-solid fa-paper-plane"></i>
-        </button>
-    </div>
-</div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
 
-<script src="js/auth.js"></script>
-<script src="js/api.js"></script>
-<script src="js/chat.js"></script>
+        <h2 class="logo">
+            <a href="dashboard.html" class="logo-link">MediAI</a>
+        </h2>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat.html" class="active">AI Chat</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="medicines.html">Medicines</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+
+        <a href="#" id="logoutBtn" class="btn">Logout</a>
+
+    </nav>
+
+    <!-- Chat Container -->
+    <main class="chat-container fade-in">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+
+            <div>
+                <h2>
+                    <i class="fa-solid fa-robot"></i>
+                    MediAI Health Assistant
+                </h2>
+
+                <p>AI-powered general health information assistant</p>
+            </div>
+
+            <button
+                type="button"
+                id="clearChatBtn"
+                class="chat-clear"
+                title="Clear chat history"
+                aria-label="Clear chat history">
+
+                <i class="fa-solid fa-trash"></i>
+                Clear
+
+            </button>
+
+        </div>
+
+        <!-- Chat Messages -->
+        <div
+            class="chat-box"
+            id="chatBox"
+            role="log"
+            aria-live="polite"
+            aria-label="Chat conversation">
+
+        </div>
+
+        <!-- Chat Input -->
+        <form class="chat-input" id="chatForm">
+
+            <label for="userInput" class="sr-only">
+                Enter your health question
+            </label>
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your health question..."
+                maxlength="5000"
+                autocomplete="off"
+                required
+            >
+
+            <button
+                type="submit"
+                id="sendBtn"
+                aria-label="Send message"
+                title="Send message">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </form>
+
+        <!-- Disclaimer -->
+        <p class="hint">
+            MediAI provides general information only. It does not diagnose
+            medical conditions or replace advice from a qualified healthcare professional.
+        </p>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chat.js"></script>
+
 </body>
 </html>

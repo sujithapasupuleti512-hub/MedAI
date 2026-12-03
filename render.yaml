@@ -1,0 +1,31 @@
+# ==========================================
+# MediAI - Render Blueprint (render.yaml)
+# Deploys the Express backend + static frontend.
+# Docs: https://render.com/docs/blueprint-spec
+# ==========================================
+
+services:
+  - type: web
+    name: mediai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Production mode -> session cookie is marked Secure (requires HTTPS,
+      # which Render provides automatically).
+      - key: NODE_ENV
+        value: production
+      # Pin the Node version so node:sqlite is available (>= 22.5, stable in 24).
+      - key: NODE_VERSION
+        value: "24.11.1"
+      # Set this secret in the Render dashboard (Environment tab).
+      # NEVER commit a real key here.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: comma-separated allowed cross-origin frontends.
+      # Leave unset when the frontend is served by this same service.
+      - key: CORS_ORIGIN
+        sync: false

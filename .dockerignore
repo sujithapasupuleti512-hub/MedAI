@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+data base/*.db
+data base/*.db-wal
+data base/*.db-shm
+*.db
+*.db-wal
+*.db-shm
+.vscode
